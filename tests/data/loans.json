@@ -1,0 +1,20 @@
+{
+  "_note": "Calculation data matrix (docs/03-test-cases.md). Expected values are computed by tests/utils/emi.ts, never stored here — except the brief/default anchor.",
+  "anchor": {
+    "id": "D1",
+    "principal": 5000000,
+    "annualRatePct": 9,
+    "tenureMonths": 240,
+    "expected": { "emi": 44986, "totalInterest": 5796711, "totalPayment": 10796711, "principalPct": 46.3 }
+  },
+  "matrix": [
+    { "id": "D1", "principal": 5000000, "annualRatePct": 9, "tenure": 20, "unit": "Yr", "how": "slider", "why": "Default / brief screenshot" },
+    { "id": "D2", "principal": 100000, "annualRatePct": 5, "tenure": 1, "unit": "Yr", "how": "slider", "why": "Low amount, min rate, short term" },
+    { "id": "D3", "principal": 20000000, "annualRatePct": 20, "tenure": 30, "unit": "Yr", "how": "slider", "why": "All inputs at max" },
+    { "id": "D4", "principal": 2500000, "annualRatePct": 8.65, "tenure": 15, "unit": "Yr", "how": "type", "why": "Decimal rate (typed)" },
+    { "id": "D5", "principal": 1000000, "annualRatePct": 12, "tenure": 6, "unit": "Mo", "how": "type", "why": "Month mode" },
+    { "id": "D6", "principal": 7500000, "annualRatePct": 7.5, "tenure": 25, "unit": "Yr", "how": "slider", "why": "Slider tick values" },
+    { "id": "D7", "principal": 5000000, "annualRatePct": 9, "tenure": 20.5, "unit": "Yr", "how": "slider", "why": "Half-year step" },
+    { "id": "D8", "principal": 25000000, "annualRatePct": 9, "tenure": 20, "unit": "Yr", "how": "type", "why": "Typed above slider max" }
+  ]
+}

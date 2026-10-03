@@ -1,0 +1,1032 @@
+[
+ {
+  "id": "TC-FUN-01",
+  "type": "FUN",
+  "typename": "Functional",
+  "req": "REQ-INP-01, REQ-CALC-01",
+  "title": "Default values and outputs on page load",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@smoke @regression"
+ },
+ {
+  "id": "TC-FUN-02",
+  "type": "FUN",
+  "typename": "Functional",
+  "req": "REQ-INP-02, REQ-CALC-04",
+  "title": "Loan amount slider drag updates text box and outputs",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-FUN-03",
+  "type": "FUN",
+  "typename": "Functional",
+  "req": "REQ-INP-02",
+  "title": "Amount slider moves in ₹1,00,000 steps with keyboard",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-FUN-04",
+  "type": "FUN",
+  "typename": "Functional",
+  "req": "REQ-INP-03",
+  "title": "Typing a loan amount moves the slider",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-FUN-05",
+  "type": "FUN",
+  "typename": "Functional",
+  "req": "REQ-INP-05",
+  "title": "Interest slider drag updates text box and outputs",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-FUN-06",
+  "type": "FUN",
+  "typename": "Functional",
+  "req": "REQ-INP-06",
+  "title": "Decimal interest typed is used unrounded in calculation",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-FUN-07",
+  "type": "FUN",
+  "typename": "Functional",
+  "req": "REQ-INP-07",
+  "title": "Typing an interest rate moves the slider",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-FUN-08",
+  "type": "FUN",
+  "typename": "Functional",
+  "req": "REQ-INP-08",
+  "title": "Tenure slider drag updates text box and outputs",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-FUN-09",
+  "type": "FUN",
+  "typename": "Functional",
+  "req": "REQ-INP-10",
+  "title": "Typing a tenure moves the slider",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-FUN-10",
+  "type": "FUN",
+  "typename": "Functional",
+  "req": "REQ-INP-09",
+  "title": "Yr → Mo toggle converts tenure and rescales slider",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-FUN-11",
+  "type": "FUN",
+  "typename": "Functional",
+  "req": "REQ-INP-09",
+  "title": "Mo → Yr toggle converts back without drift",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-FUN-12",
+  "type": "FUN",
+  "typename": "Functional",
+  "req": "REQ-INP-10, REQ-CALC-05",
+  "title": "Tenure typed in months is calculated in months",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-FUN-13",
+  "type": "FUN",
+  "typename": "Functional",
+  "req": "REQ-CALC-04",
+  "title": "All outputs refresh on change with no reload or button",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-FUN-14",
+  "type": "FUN",
+  "typename": "Functional",
+  "req": "REQ-INP-13, REQ-SCH-05",
+  "title": "Changing schedule start month regenerates schedule",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-FUN-15",
+  "type": "FUN",
+  "typename": "Functional",
+  "req": "REQ-TAB-01",
+  "title": "Personal Loan tab loads its own defaults",
+  "pri": "P3",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-FUN-16",
+  "type": "FUN",
+  "typename": "Functional",
+  "req": "REQ-TAB-01",
+  "title": "Car Loan tab loads its own defaults",
+  "pri": "P3",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-FUN-17",
+  "type": "FUN",
+  "typename": "Functional",
+  "req": "REQ-TAB-02",
+  "title": "Returning to Home Loan tab shows Home Loan values",
+  "pri": "P3",
+  "auto": "N",
+  "tags": ""
+ },
+ {
+  "id": "TC-CAL-01",
+  "type": "CAL",
+  "typename": "Calculation",
+  "req": "REQ-CALC-01, REQ-CALC-02, REQ-CALC-03, REQ-CALC-05",
+  "title": "[D1] EMI and totals match formula — Default / brief screenshot",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-CAL-02",
+  "type": "CAL",
+  "typename": "Calculation",
+  "req": "REQ-CALC-01, REQ-CALC-02, REQ-CALC-03, REQ-CALC-05",
+  "title": "[D2] EMI and totals match formula — Low amount, min rate, short term",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-CAL-03",
+  "type": "CAL",
+  "typename": "Calculation",
+  "req": "REQ-CALC-01, REQ-CALC-02, REQ-CALC-03, REQ-CALC-05",
+  "title": "[D3] EMI and totals match formula — All inputs at max",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-CAL-04",
+  "type": "CAL",
+  "typename": "Calculation",
+  "req": "REQ-CALC-01, REQ-CALC-02, REQ-CALC-03, REQ-CALC-05",
+  "title": "[D4] EMI and totals match formula — Decimal rate (typed)",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-CAL-05",
+  "type": "CAL",
+  "typename": "Calculation",
+  "req": "REQ-CALC-01, REQ-CALC-02, REQ-CALC-03, REQ-CALC-05",
+  "title": "[D5] EMI and totals match formula — Month mode",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-CAL-06",
+  "type": "CAL",
+  "typename": "Calculation",
+  "req": "REQ-CALC-01, REQ-CALC-02, REQ-CALC-03, REQ-CALC-05",
+  "title": "[D6] EMI and totals match formula — Slider tick values",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-CAL-07",
+  "type": "CAL",
+  "typename": "Calculation",
+  "req": "REQ-CALC-01, REQ-CALC-02, REQ-CALC-03, REQ-CALC-05",
+  "title": "[D7] EMI and totals match formula — Half-year step",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-CAL-08",
+  "type": "CAL",
+  "typename": "Calculation",
+  "req": "REQ-CALC-01, REQ-CALC-02, REQ-CALC-03, REQ-CALC-05",
+  "title": "[D8] EMI and totals match formula — Typed above slider max",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-CAL-09",
+  "type": "CAL",
+  "typename": "Calculation",
+  "req": "REQ-OUT-02",
+  "title": "Pie chart % = principal / total and interest / total",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-CAL-10",
+  "type": "CAL",
+  "typename": "Calculation",
+  "req": "REQ-OUT-02",
+  "title": "Pie percentages add up to 100 % across data matrix",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-CAL-11",
+  "type": "CAL",
+  "typename": "Calculation",
+  "req": "REQ-CALC-06",
+  "title": "Monthly amortization of first and last month",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-CAL-12",
+  "type": "CAL",
+  "typename": "Calculation",
+  "req": "REQ-CALC-04",
+  "title": "Change and revert inputs returns identical results (no drift)",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-CAL-13",
+  "type": "CAL",
+  "typename": "Calculation",
+  "req": "REQ-CALC-05",
+  "title": "Seeded random inputs agree with oracle (nightly)",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": "@regression @nightly"
+ },
+ {
+  "id": "TC-CHT-01",
+  "type": "CHT",
+  "typename": "Chart ↔ Table",
+  "req": "REQ-CHT-01, REQ-SCH-06",
+  "title": "Chart categories equal table year rows",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-CHT-02",
+  "type": "CHT",
+  "typename": "Chart ↔ Table",
+  "req": "REQ-CHT-02",
+  "title": "Chart Principal equals table Principal for every year",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-CHT-03",
+  "type": "CHT",
+  "typename": "Chart ↔ Table",
+  "req": "REQ-CHT-03",
+  "title": "Chart Interest equals table Interest for every year",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-CHT-04",
+  "type": "CHT",
+  "typename": "Chart ↔ Table",
+  "req": "REQ-CHT-04",
+  "title": "Chart Balance equals table Balance for every year",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-CHT-05",
+  "type": "CHT",
+  "typename": "Chart ↔ Table",
+  "req": "REQ-CHT-05, REQ-INP-02, REQ-INP-05, REQ-INP-08",
+  "title": "Chart and table stay in sync after slider changes",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-CHT-06",
+  "type": "CHT",
+  "typename": "Chart ↔ Table",
+  "req": "REQ-CHT-01, REQ-SCH-08",
+  "title": "Financial-year mode: chart labels equal table labels",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-CHT-07",
+  "type": "CHT",
+  "typename": "Chart ↔ Table",
+  "req": "REQ-CHT-06",
+  "title": "Hover tooltip shows year and ₹ values matching table",
+  "pri": "P3",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-SCH-01",
+  "type": "SCH",
+  "typename": "Schedule Table",
+  "req": "REQ-SCH-01",
+  "title": "Schedule table has the required columns",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-SCH-02",
+  "type": "SCH",
+  "typename": "Schedule Table",
+  "req": "REQ-SCH-02",
+  "title": "Each row: Total Payment = Principal + Interest",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-SCH-03",
+  "type": "SCH",
+  "typename": "Schedule Table",
+  "req": "REQ-SCH-03",
+  "title": "Balance decreases to ₹0 and Loan Paid reaches 100 %",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-SCH-04",
+  "type": "SCH",
+  "typename": "Schedule Table",
+  "req": "REQ-SCH-04",
+  "title": "Column sums equal principal and total interest",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-SCH-05",
+  "type": "SCH",
+  "typename": "Schedule Table",
+  "req": "REQ-SCH-05",
+  "title": "First and last calendar years are partial per start month",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-SCH-06",
+  "type": "SCH",
+  "typename": "Schedule Table",
+  "req": "REQ-SCH-06",
+  "title": "Number of year rows matches years spanned",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-SCH-07",
+  "type": "SCH",
+  "typename": "Schedule Table",
+  "req": "REQ-SCH-07",
+  "title": "Expanding a year shows months that add up to the year",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-SCH-08",
+  "type": "SCH",
+  "typename": "Schedule Table",
+  "req": "REQ-SCH-02, REQ-SCH-03, REQ-SCH-05, REQ-CALC-06",
+  "title": "Every year row equals the oracle amortization schedule",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-SCH-09",
+  "type": "SCH",
+  "typename": "Schedule Table",
+  "req": "REQ-SCH-08",
+  "title": "Financial-year grouping keeps totals",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-SCH-10",
+  "type": "SCH",
+  "typename": "Schedule Table",
+  "req": "REQ-SCH-03, REQ-SCH-06",
+  "title": "Short month-mode loan schedule closes to zero",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-EXP-01",
+  "type": "EXP",
+  "typename": "Export",
+  "req": "REQ-EXP-01",
+  "title": "Download Excel produces a non-empty spreadsheet",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-EXP-02",
+  "type": "EXP",
+  "typename": "Export",
+  "req": "REQ-EXP-02",
+  "title": "Excel inputs and EMI equal the UI",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-EXP-03",
+  "type": "EXP",
+  "typename": "Export",
+  "req": "REQ-EXP-03",
+  "title": "Excel schedule rows equal UI table",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-EXP-04",
+  "type": "EXP",
+  "typename": "Export",
+  "req": "REQ-EXP-04",
+  "title": "Excel has correct headers and no error or empty cells",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-EXP-05",
+  "type": "EXP",
+  "typename": "Export",
+  "req": "REQ-EXP-02, REQ-EXP-03",
+  "title": "Excel reflects inputs changed via sliders",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-EXP-06",
+  "type": "EXP",
+  "typename": "Export",
+  "req": "REQ-EXP-05",
+  "title": "Download PDF produces a non-empty PDF",
+  "pri": "P3",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-EXP-07",
+  "type": "EXP",
+  "typename": "Export",
+  "req": "REQ-EXP-06",
+  "title": "Share link reopens calculator with same inputs",
+  "pri": "P3",
+  "auto": "N",
+  "tags": ""
+ },
+ {
+  "id": "TC-BVA-01",
+  "type": "BVA",
+  "typename": "Boundary",
+  "req": "REQ-INP-12, REQ-CALC-07",
+  "title": "Amount at minimum (0)",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-BVA-02",
+  "type": "BVA",
+  "typename": "Boundary",
+  "req": "REQ-INP-12",
+  "title": "Amount at min + step (1,00,000)",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-BVA-03",
+  "type": "BVA",
+  "typename": "Boundary",
+  "req": "REQ-INP-12",
+  "title": "Amount at max − step (1,99,00,000)",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-BVA-04",
+  "type": "BVA",
+  "typename": "Boundary",
+  "req": "REQ-INP-12",
+  "title": "Amount at maximum (2,00,00,000)",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-BVA-05",
+  "type": "BVA",
+  "typename": "Boundary",
+  "req": "REQ-INP-12",
+  "title": "Interest at minimum (5 %)",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-BVA-06",
+  "type": "BVA",
+  "typename": "Boundary",
+  "req": "REQ-INP-12",
+  "title": "Interest at min + step (5.25 %)",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-BVA-07",
+  "type": "BVA",
+  "typename": "Boundary",
+  "req": "REQ-INP-12",
+  "title": "Interest at max − step (19.75 %)",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-BVA-08",
+  "type": "BVA",
+  "typename": "Boundary",
+  "req": "REQ-INP-12",
+  "title": "Interest at maximum (20 %)",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-BVA-09",
+  "type": "BVA",
+  "typename": "Boundary",
+  "req": "REQ-INP-12, REQ-CALC-07",
+  "title": "Tenure at minimum via slider (0 Yr)",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-BVA-10",
+  "type": "BVA",
+  "typename": "Boundary",
+  "req": "REQ-INP-12",
+  "title": "Tenure at min + step (0.5 Yr = 6 months)",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-BVA-11",
+  "type": "BVA",
+  "typename": "Boundary",
+  "req": "REQ-INP-12",
+  "title": "Tenure at max − step (29.5 Yr)",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-BVA-12",
+  "type": "BVA",
+  "typename": "Boundary",
+  "req": "REQ-INP-12",
+  "title": "Tenure at maximum (30 Yr)",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-BVA-13",
+  "type": "BVA",
+  "typename": "Boundary",
+  "req": "REQ-INP-12",
+  "title": "Tenure 1 month (Mo mode)",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-BVA-14",
+  "type": "BVA",
+  "typename": "Boundary",
+  "req": "REQ-INP-12",
+  "title": "Tenure 360 months (Mo mode max)",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-NEG-01",
+  "type": "NEG",
+  "typename": "Negative",
+  "req": "REQ-INP-11",
+  "title": "Amount: letters are rejected",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-NEG-02",
+  "type": "NEG",
+  "typename": "Negative",
+  "req": "REQ-INP-11",
+  "title": "Amount: negative value is not silently converted",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-NEG-03",
+  "type": "NEG",
+  "typename": "Negative",
+  "req": "REQ-INP-11",
+  "title": "Amount: empty field on blur",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-NEG-04",
+  "type": "NEG",
+  "typename": "Negative",
+  "req": "REQ-INP-11, REQ-CALC-01",
+  "title": "Amount: typed above slider maximum",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-NEG-05",
+  "type": "NEG",
+  "typename": "Negative",
+  "req": "REQ-INP-11",
+  "title": "Amount: very large pasted number",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-NEG-06",
+  "type": "NEG",
+  "typename": "Negative",
+  "req": "REQ-INP-11",
+  "title": "Amount: symbols / scientific notation",
+  "pri": "P3",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-NEG-07",
+  "type": "NEG",
+  "typename": "Negative",
+  "req": "REQ-INP-11",
+  "title": "Interest: zero",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-NEG-08",
+  "type": "NEG",
+  "typename": "Negative",
+  "req": "REQ-INP-11",
+  "title": "Interest: below and above slider range",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-NEG-09",
+  "type": "NEG",
+  "typename": "Negative",
+  "req": "REQ-INP-11",
+  "title": "Interest: malformed decimal / letters",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-NEG-10",
+  "type": "NEG",
+  "typename": "Negative",
+  "req": "REQ-INP-11, REQ-CALC-07",
+  "title": "Tenure: zero typed",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-NEG-11",
+  "type": "NEG",
+  "typename": "Negative",
+  "req": "REQ-INP-11",
+  "title": "Tenure: above slider maximum",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-NEG-12",
+  "type": "NEG",
+  "typename": "Negative",
+  "req": "REQ-INP-11",
+  "title": "Tenure: decimal months in Mo mode",
+  "pri": "P3",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-NEG-13",
+  "type": "NEG",
+  "typename": "Negative",
+  "req": "REQ-CALC-04",
+  "title": "Rapid slider movement leaves no stale results",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-UI-01",
+  "type": "UI",
+  "typename": "UI / UX",
+  "req": "REQ-OUT-01, REQ-INP-04",
+  "title": "Currency uses ₹ and Indian digit grouping, no decimals",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-UI-02",
+  "type": "UI",
+  "typename": "UI / UX",
+  "req": "REQ-INP-04",
+  "title": "Labels, units and slider tick labels are present and readable",
+  "pri": "P3",
+  "auto": "N",
+  "tags": ""
+ },
+ {
+  "id": "TC-UI-03",
+  "type": "UI",
+  "typename": "UI / UX",
+  "req": "REQ-OUT-03",
+  "title": "Pie legend names and colours match slices",
+  "pri": "P3",
+  "auto": "N",
+  "tags": ""
+ },
+ {
+  "id": "TC-UI-04",
+  "type": "UI",
+  "typename": "UI / UX",
+  "req": "REQ-NFR-02",
+  "title": "Mobile 375 px layout has no horizontal scroll",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-UI-05",
+  "type": "UI",
+  "typename": "UI / UX",
+  "req": "REQ-NFR-02",
+  "title": "Tablet 768 px and desktop 1280 px layouts",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-UI-06",
+  "type": "UI",
+  "typename": "UI / UX",
+  "req": "REQ-NFR-02",
+  "title": "Calculator panel visual snapshot",
+  "pri": "P3",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-UI-07",
+  "type": "UI",
+  "typename": "UI / UX",
+  "req": "REQ-NFR-04",
+  "title": "Outputs update within 500 ms of an input change",
+  "pri": "P3",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-UI-08",
+  "type": "UI",
+  "typename": "UI / UX",
+  "req": "REQ-NFR-05",
+  "title": "Calculator usable within 5 s of navigation",
+  "pri": "P3",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-UI-09",
+  "type": "UI",
+  "typename": "UI / UX",
+  "req": "REQ-SCH-07",
+  "title": "Year expand control is discoverable and toggles",
+  "pri": "P3",
+  "auto": "N",
+  "tags": ""
+ },
+ {
+  "id": "TC-A11Y-01",
+  "type": "A11Y",
+  "typename": "Accessibility",
+  "req": "REQ-NFR-03",
+  "title": "axe scan of calculator has no critical / serious issues",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-A11Y-02",
+  "type": "A11Y",
+  "typename": "Accessibility",
+  "req": "REQ-NFR-03",
+  "title": "Keyboard Tab order reaches every control logically",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-A11Y-03",
+  "type": "A11Y",
+  "typename": "Accessibility",
+  "req": "REQ-NFR-03, REQ-INP-02, REQ-INP-05, REQ-INP-08",
+  "title": "Sliders operable with arrow / Home / End keys",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-A11Y-04",
+  "type": "A11Y",
+  "typename": "Accessibility",
+  "req": "REQ-NFR-03",
+  "title": "Visible focus indicator on all controls",
+  "pri": "P3",
+  "auto": "N",
+  "tags": ""
+ },
+ {
+  "id": "TC-A11Y-05",
+  "type": "A11Y",
+  "typename": "Accessibility",
+  "req": "REQ-NFR-03",
+  "title": "Inputs and sliders expose accessible names and values",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": ""
+ },
+ {
+  "id": "TC-A11Y-06",
+  "type": "A11Y",
+  "typename": "Accessibility",
+  "req": "REQ-NFR-03",
+  "title": "Colour contrast of text and chart labels",
+  "pri": "P3",
+  "auto": "N",
+  "tags": ""
+ },
+ {
+  "id": "TC-CMP-01",
+  "type": "CMP",
+  "typename": "Compatibility",
+  "req": "REQ-NFR-01",
+  "title": "Core flow works on Chromium",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": "@smoke"
+ },
+ {
+  "id": "TC-CMP-02",
+  "type": "CMP",
+  "typename": "Compatibility",
+  "req": "REQ-NFR-01",
+  "title": "Core flow works on Firefox",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": "@smoke"
+ },
+ {
+  "id": "TC-CMP-03",
+  "type": "CMP",
+  "typename": "Compatibility",
+  "req": "REQ-NFR-01",
+  "title": "Core flow works on WebKit",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": "@smoke"
+ },
+ {
+  "id": "TC-CMP-04",
+  "type": "CMP",
+  "typename": "Compatibility",
+  "req": "REQ-NFR-01, REQ-NFR-02",
+  "title": "Core flow works on Mobile",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": "@smoke"
+ },
+ {
+  "id": "TC-REG-01",
+  "type": "REG",
+  "typename": "Regression / CI",
+  "req": "REQ-NFR-06, REQ-CALC-01",
+  "title": "Formula oracle unit tests pass before UI tests",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-REG-02",
+  "type": "REG",
+  "typename": "Regression / CI",
+  "req": "REQ-NFR-06",
+  "title": "Tagged @regression suite covers all P1 calculation, chart, schedule and export cases",
+  "pri": "P1",
+  "auto": "Y",
+  "tags": "@regression"
+ },
+ {
+  "id": "TC-REG-03",
+  "type": "REG",
+  "typename": "Regression / CI",
+  "req": "REQ-NFR-07",
+  "title": "GitHub Actions runs the suite on push, PR and nightly and publishes reports",
+  "pri": "P2",
+  "auto": "Y",
+  "tags": "@ci"
+ }
+]

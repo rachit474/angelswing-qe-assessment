@@ -1,0 +1,35 @@
+# dependencies
+node_modules/
+
+# Playwright output
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+results/
+downloads/
+
+# Allure (optional reporter)
+allure-results/
+allure-report/
+
+# evidence: keep curated files only (add with git add -f)
+evidence/*
+!evidence/.gitkeep
+*.webm
+
+# local env / OS
+.env
+.DS_Store
+Thumbs.db
+
+# packaging
+*.zip
+
+# assessment material kept out of the repo
+docs/
+test-cases/
+skills/
+QE Assessment.pdf
+emi-qa-skills.zip
+.claude/

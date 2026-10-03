@@ -1,0 +1,97 @@
+import { test, expect } from '../fixtures/test';
+import type { Page } from '@playwright/test';
+import { formatINR, parseINR } from '../utils/format';
+import { EmiPage } from '../pages/EmiPage';
+
+// UI / UX — formatting, responsive layout, visual snapshot, perceived performance.
+// TC-UI-02, 03, 09 are manual checklist items.
+
+async function noHorizontalScroll(page: Page) {
+  return page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+}
+
+test.describe('UI / UX', () => {
+  test('TC-UI-01 currency uses ₹ and Indian digit grouping, no decimals', async ({ emi }) => {
+    for (const l of [
+      { principal: 5_000_000, ratePct: 9, tenure: 20 },
+      { principal: 20_000_000, ratePct: 20, tenure: 30 },
+    ]) {
+      if (l.principal !== 5_000_000) await emi.setLoan(l, 'type');
+      expect.soft(await emi.inputText('amount')).toBe(formatINR(l.principal));
+      for (const [k, t] of Object.entries(await emi.readOutputTexts())) {
+        expect.soft(t, `${k} has ₹`).toMatch(/^₹\s?/);
+        expect.soft(t, `${k} has no decimals`).not.toMatch(/\.\d/);
+        expect.soft(t.replace(/^₹\s?/, ''), `${k} Indian grouping`).toBe(formatINR(parseINR(t)));
+      }
+      const row = (await emi.readTable())[1];
+      const cells = await emi.yearRows.nth(1).locator('td').allTextContents();
+      for (const c of cells.slice(1, 5)) {
+        expect.soft(c.trim(), 'table cell format').toMatch(/^₹\s?(\d{1,2}(,\d{2})*,\d{3}|\d{1,3})$/);
+      }
+      expect.soft(row.principal).toBeGreaterThan(0);
+    }
+  });
+
+  test('TC-UI-04 @mobile mobile 375 px layout has no horizontal scroll', async ({ emi, page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await emi.open();
+    expect(await noHorizontalScroll(page), 'no horizontal scroll at 375 px').toBe(true);
+    for (const l of [emi.input('amount'), emi.input('rate'), emi.input('tenure'), emi.emi, emi.totalPayment]) {
+      await l.scrollIntoViewIfNeeded();
+      await expect.soft(l).toBeVisible();
+      const box = (await l.boundingBox())!;
+      expect.soft(box.x >= 0 && box.x + box.width <= 376, 'element within viewport width').toBe(true);
+    }
+    await expect(page.locator('#emibarchart')).toBeVisible();
+  });
+
+  test('TC-UI-05 tablet 768 px and desktop 1280 px layouts', async ({ emi, page }) => {
+    for (const vp of [{ width: 768, height: 1024 }, { width: 1280, height: 720 }]) {
+      await test.step(`${vp.width}×${vp.height}`, async () => {
+        await page.setViewportSize(vp);
+        await emi.open();
+        expect.soft(await noHorizontalScroll(page), `no horizontal scroll at ${vp.width}`).toBe(true);
+        const fit = await page.evaluate(() =>
+          ['#emipiechart', '#emibarchart'].map(s => {
+            const el = document.querySelector(s) as HTMLElement;
+            const svg = el.querySelector('svg')!.getBoundingClientRect();
+            return svg.width <= el.getBoundingClientRect().width + 1;
+          }),
+        );
+        expect.soft(fit, 'charts fit their containers').toEqual([true, true]);
+        await expect.soft(emi.emi).toBeVisible();
+      });
+    }
+  });
+
+  test('TC-UI-06 calculator panel visual snapshot', async ({ emi, page }) => {
+    // First run: npx playwright test -g TC-UI-06 --update-snapshots (baselines are per browser/OS)
+    await emi.calculator.scrollIntoViewIfNeeded();
+    await expect(emi.calculator).toHaveScreenshot('calculator-panel.png', {
+      maxDiffPixelRatio: 0.02,
+      animations: 'disabled',
+      mask: [page.locator('.adsbygoogle, ins, iframe')],
+    });
+  });
+
+  test('TC-UI-07 outputs update within 500 ms of an input change', async ({ emi }) => {
+    const before = await emi.emi.innerText();
+    const box = emi.input('amount');
+    await box.fill('10000000');
+    const t0 = Date.now();
+    await box.press('Tab');
+    await emi.waitForEmiChange(before, 2_000);
+    const ms = Date.now() - t0;
+    test.info().annotations.push({ type: 'recalc-ms', description: `${ms} ms (includes automation overhead)` });
+    expect(ms).toBeLessThanOrEqual(500);
+  });
+
+  test('TC-UI-08 calculator usable within 5 s of navigation', async ({ page }) => {
+    const fresh = new EmiPage(page);
+    const t0 = Date.now();
+    await fresh.open();
+    const ms = Date.now() - t0;
+    test.info().annotations.push({ type: 'load-ms', description: `${ms} ms to EMI + chart rendered (ads blocked)` });
+    expect(ms).toBeLessThanOrEqual(5_000);
+  });
+});
