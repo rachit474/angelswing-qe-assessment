@@ -2,6 +2,8 @@ import { test, expect } from '../fixtures/test';
 import type { Page } from '@playwright/test';
 import { formatINR, parseINR } from '../utils/format';
 import { EmiPage } from '../pages/EmiPage';
+import fs from 'fs';
+import path from 'path';
 
 // UI / UX — formatting, responsive layout, visual snapshot, perceived performance.
 // TC-UI-02, 03, 09 are manual checklist items.
@@ -64,8 +66,10 @@ test.describe('UI / UX', () => {
     }
   });
 
-  test('TC-UI-06 calculator panel visual snapshot', async ({ emi, page }) => {
-    // First run: npx playwright test -g TC-UI-06 --update-snapshots (baselines are per browser/OS)
+  test('TC-UI-06 calculator panel visual snapshot', async ({ emi, page }, info) => {
+    // First run: npm run test:snapshots (baselines are per browser AND per OS: -darwin, -linux, -win32)
+    const baseline = info.snapshotPath('calculator-panel.png');
+    test.skip(!!process.env.CI && !fs.existsSync(baseline), `no baseline for this OS/browser on CI: ${path.basename(baseline)}`);
     await emi.calculator.scrollIntoViewIfNeeded();
     await expect(emi.calculator).toHaveScreenshot('calculator-panel.png', {
       maxDiffPixelRatio: 0.02,

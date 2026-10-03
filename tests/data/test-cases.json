@@ -1024,7 +1024,7 @@
   "type": "REG",
   "typename": "Regression / CI",
   "req": "REQ-NFR-07",
-  "title": "GitHub Actions runs the suite on push, PR and nightly and publishes reports",
+  "title": "GitHub Actions runs the suite and publishes the report to GitHub Pages",
   "pri": "P2",
   "auto": "Y",
   "tags": "@ci"
