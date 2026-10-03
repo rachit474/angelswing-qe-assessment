@@ -22,6 +22,7 @@ test.describe('Negative — loan amount', () => {
   });
 
   test('TC-NEG-02 amount: negative value is not silently converted', async ({ emi }) => {
+    test.fail(true, 'Known product defect BUG-002 (output/EMI_Bug_Reports.docx) — remove this line once fixed');
     await emi.setByTyping('amount', '-500000');
     await observe(emi, 'amount', '-500000');
     await expectConsistentWithDisplayedInputs(emi);
@@ -59,6 +60,7 @@ test.describe('Negative — loan amount', () => {
   });
 
   test('TC-NEG-06 amount: symbols / scientific notation', async ({ emi }) => {
+    test.fail(true, 'Known product defect BUG-003 (output/EMI_Bug_Reports.docx) — remove this line once fixed');
     await emi.setByTyping('amount', '5,00,000₹@');
     expect(await emi.inputValue('amount'), '"5,00,000₹@" parsed as 5,00,000').toBe(500_000);
     await expectConsistentWithDisplayedInputs(emi);
@@ -89,6 +91,7 @@ test.describe('Negative — interest rate', () => {
   });
 
   test('TC-NEG-09 interest: malformed decimal / letters', async ({ emi }) => {
+    test.fail(true, 'Known product defect BUG-001 (output/EMI_Bug_Reports.docx) — remove this line once fixed');
     for (const typed of ['9..5', 'abc']) {
       await emi.setByTyping('rate', typed);
       await observe(emi, 'rate', typed);

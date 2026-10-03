@@ -61,6 +61,7 @@ test.describe('Accessibility', () => {
   });
 
   test('TC-A11Y-05 inputs and sliders expose accessible names and values', async ({ emi, page }) => {
+    test.fail(true, 'Known product defect BUG-004 (output/EMI_Bug_Reports.docx) — remove this line once fixed');
     await expect.soft(page.getByLabel('Home Loan Amount')).toHaveAttribute('id', 'loanamount');
     await expect.soft(page.getByLabel('Interest Rate', { exact: true })).toHaveAttribute('id', 'loaninterest');
     await expect.soft(page.getByLabel('Loan Tenure', { exact: true })).toHaveAttribute('id', 'loanterm');

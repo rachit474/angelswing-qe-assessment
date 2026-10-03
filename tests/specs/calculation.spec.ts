@@ -68,6 +68,7 @@ test.describe('Calculation — rules', () => {
   });
 
   test('TC-CAL-13 @regression @nightly seeded random inputs agree with oracle', async ({ emi }) => {
+    test.setTimeout(240_000); // 20 loans × 3 typed fields with settle waits; headed runs are slower
     const seed = Number(process.env.SEED ?? Date.now() % 1_000_000);
     test.info().annotations.push({ type: 'seed', description: `SEED=${seed} (re-run with SEED=${seed} to reproduce)` });
     let s = seed >>> 0;

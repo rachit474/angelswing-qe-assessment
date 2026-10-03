@@ -52,10 +52,14 @@ test.describe('Chart ↔ Table', () => {
   });
 
   test('TC-CHT-07 hover tooltip shows year and ₹ values matching table', async ({ emi }) => {
+    // The site's tooltip shows the hovered series plus the year's Total Payment (observed 2026-10-03).
     const row = (await emi.readTable())[2];
-    const tip = await emi.hoverBar(2, 'Principal');
-    expect(tip).toContain(row.year);
-    const numbers = (tip.match(/\d[\d,]*(\.\d+)?/g) ?? []).map(parseINR);
-    expect(numbers.some(n => close(n, row.principal)), `tooltip "${tip}" contains principal ${row.principal}`).toBe(true);
+    for (const [series, key] of [['Interest', 'interest'], ['Principal', 'principal']] as const) {
+      const tip = await emi.hoverBar(2, series);
+      expect.soft(tip, `${series} tooltip has the year`).toContain(row.year);
+      const numbers = (tip.match(/\d[\d,]*(\.\d+)?/g) ?? []).map(parseINR);
+      expect.soft(numbers.some(n => close(n, row[key])), `${series} tooltip "${tip}" contains ${row[key]}`).toBe(true);
+      expect.soft(numbers.some(n => close(n, row.total)), `${series} tooltip "${tip}" contains total ${row.total}`).toBe(true);
+    }
   });
 });

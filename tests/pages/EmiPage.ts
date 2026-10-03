@@ -87,6 +87,32 @@ export class EmiPage {
     await expect(this.emi).not.toHaveText(previous, { timeout });
   }
 
+
+  /**
+   * Wait until the calculator has finished recalculating: input boxes, outputs, pie labels and the
+   * schedule must stay unchanged for `quietMs`. The site recalculates a moment after blur / key-up,
+   * so reading immediately can return the previous values (see run of 2026-10-03, TC-FUN-06).
+   */
+  async settle(quietMs = 400, timeout = 4_000): Promise<void> {
+    const snapshot = () => this.page.evaluate(() => {
+      const q = (s: string) => document.querySelector(s)?.textContent ?? '';
+      const v = (s: string) => (document.querySelector(s) as HTMLInputElement | null)?.value ?? '';
+      const rows = document.querySelectorAll('#emipaymenttable tr.yearlypaymentdetails');
+      return [v('#loanamount'), v('#loaninterest'), v('#loanterm'), q('#emiamount'), q('#emitotalinterest'),
+        q('#emitotalamount'), rows.length, rows[0]?.textContent ?? '', rows[rows.length - 1]?.textContent ?? '',
+        Array.from(document.querySelectorAll('#emipiechart .highcharts-data-label')).map(e => e.textContent).join(',')].join('|');
+    });
+    const end = Date.now() + timeout;
+    let prev = await snapshot();
+    let quietSince = Date.now();
+    while (Date.now() < end) {
+      await this.page.waitForTimeout(100);
+      const cur = await snapshot();
+      if (cur !== prev) { prev = cur; quietSince = Date.now(); }
+      else if (Date.now() - quietSince >= quietMs) return;
+    }
+  }
+
   // ---------- inputs ----------
 
   input(key: SliderKey): Locator {
@@ -151,6 +177,7 @@ export class EmiPage {
       if (after === before) break; // end stop
       if ((before < target && after > target) || (before > target && after < target)) break; // crossed target
     }
+    await this.settle();
     return this.inputValue(key);
   }
 
@@ -158,16 +185,19 @@ export class EmiPage {
   async pressSliderKey(key: SliderKey, press: SliderKeyPress, times = 1): Promise<void> {
     await this.sliderHandle(key).focus();
     for (let i = 0; i < times; i++) await this.page.keyboard.press(press);
+    await this.settle();
   }
 
   /** Type a value into the text box with real keystrokes and commit it with Tab. */
   async setByTyping(key: SliderKey, value: string | number): Promise<void> {
     const box = this.input(key);
-    await box.click();
+    await this.settle(); // let any previous recalculation finish before moving focus
+    await box.focus(); // focus, not click: a pointer click hung in Firefox while the page was redrawing
     await box.press('ControlOrMeta+a');
     await box.press('Backspace');
     if (String(value) !== '') await box.pressSequentially(String(value));
     await box.press('Tab');
+    await this.settle();
   }
 
   /** Paste a value (clipboard-free: sets the value like a paste, then commits with Tab). */
@@ -175,6 +205,7 @@ export class EmiPage {
     const box = this.input(key);
     await box.fill(value);
     await box.press('Tab');
+    await this.settle();
   }
 
   /** Set all three inputs. how='slider' uses the sliders (brief 3a); 'type' uses the text boxes. */
@@ -196,6 +227,7 @@ export class EmiPage {
     const id = unit === 'Yr' ? 'loanyears' : 'loanmonths';
     await this.page.locator(`label:has(#${id})`).click();
     await expect(this.page.locator(`#${id}`)).toBeChecked();
+    await this.settle();
   }
 
   async tenureUnit(): Promise<TenureUnit> {
@@ -217,6 +249,7 @@ export class EmiPage {
     await this.page.locator(SEL.tabs[name]).click();
     await expect(this.page.locator(SEL.tabs[name]).locator('xpath=..')).toHaveClass(/active/);
     await this.waitForRender();
+    await this.settle();
   }
 
   tenureTicks(): Locator {
@@ -247,10 +280,12 @@ export class EmiPage {
     await months.locator('span.month', { hasText: new RegExp(`^${month}$`) }).click();
     await expect(this.page.locator(SEL.startMonth)).toHaveValue(`${month} ${year}`);
     await this.waitForRender();
+    await this.settle();
   }
 
   async selectYearFormat(format: 'calendar' | 'financial'): Promise<void> {
     await this.page.locator(SEL.yearFormat).selectOption({ index: format === 'calendar' ? 0 : 1 });
+    await this.settle();
   }
 
   // ---------- outputs ----------
@@ -354,6 +389,7 @@ export class EmiPage {
     await this.page.mouse.move(pos.x, pos.y);
     const tip = this.page.locator(SEL.barTooltip);
     await expect(tip).toBeVisible();
+    await expect(tip).toContainText(seriesName); // wait until the tooltip belongs to the hovered series
     return (await tip.textContent()) ?? '';
   }
 

@@ -9,9 +9,10 @@ const E = emiOf(5_000_000, 9, 240);
 
 test.describe('Schedule table', () => {
   test('TC-SCH-01 schedule table has the required columns', async ({ emi }) => {
-    const headers = (await emi.tableHeaders()).join(' | ');
+    // header cells contain a line break ("Principal<br>(A)"), so compare without whitespace
+    const headers = (await emi.tableHeaders()).map(h => h.replace(/\s+/g, ''));
     for (const h of ['Year', 'Principal (A)', 'Interest (B)', 'Total Payment (A + B)', 'Balance', 'Loan Paid To Date']) {
-      expect.soft(headers).toContain(h);
+      expect.soft(headers, `header "${h}"`).toContain(h.replace(/\s+/g, ''));
     }
   });
 

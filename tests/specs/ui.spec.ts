@@ -44,7 +44,11 @@ test.describe('UI / UX', () => {
       const box = (await l.boundingBox())!;
       expect.soft(box.x >= 0 && box.x + box.width <= 376, 'element within viewport width').toBe(true);
     }
-    await expect(page.locator('#emibarchart')).toBeVisible();
+    // By design the year-wise chart is hidden below 480 px (site CSS: .hidden-ts { display: none } @ max-width 479px);
+    // the schedule table must still be available.
+    await expect(page.locator('#emibarchart')).toBeHidden();
+    await expect(emi.yearRows.first()).toBeVisible();
+    test.info().annotations.push({ type: 'by-design', description: 'Year-wise chart hidden on phones (< 480 px); table shown instead' });
   });
 
   test('TC-UI-05 tablet 768 px and desktop 1280 px layouts', async ({ emi, page }) => {
@@ -71,7 +75,11 @@ test.describe('UI / UX', () => {
     const baseline = info.snapshotPath('calculator-panel.png');
     test.skip(!!process.env.CI && !fs.existsSync(baseline), `no baseline for this OS/browser on CI: ${path.basename(baseline)}`);
     await emi.calculator.scrollIntoViewIfNeeded();
-    await expect(emi.calculator).toHaveScreenshot('calculator-panel.png', {
+    const box = (await emi.calculator.boundingBox())!;
+    // Fixed 680×370 clip anchored at the panel's top-left: the panel's own width varies by ±1 px
+    // between headed / headless runs, which made the element screenshot change size (684 vs 685).
+    await expect(page).toHaveScreenshot('calculator-panel.png', {
+      clip: { x: Math.round(box.x), y: Math.round(box.y), width: 680, height: 370 },
       maxDiffPixelRatio: 0.02,
       animations: 'disabled',
       mask: [page.locator('.adsbygoogle, ins, iframe')],

@@ -12,6 +12,15 @@ function tol(base: number, value: number): number {
 
 /** Summary outputs (EMI ±₹1, totals ±₹2) equal the oracle for `loan` (default: the inputs as displayed). */
 export async function expectOutputsMatchOracle(emi: EmiPage, loan?: Loan): Promise<void> {
+  // The page recalculates a moment after input; retry for up to 3 s before judging (no effect when already correct).
+  const matches = async () => {
+    const l = loan ?? (await emi.displayedLoan());
+    const ui = await emi.readOutputs();
+    const e = totals(l.principal, l.ratePct, l.months);
+    return close(ui.emi, e.emiRounded, tol(1, e.emi)) && close(ui.totalPayment, e.totalPayment, tol(2, e.totalPayment))
+      && close(ui.totalInterest, e.totalInterest, tol(2, e.totalInterest));
+  };
+  await expect.poll(matches, { timeout: 3_000, intervals: [100, 200, 300, 500] }).toBe(true).catch(() => undefined);
   const l = loan ?? (await emi.displayedLoan());
   const ui = await emi.readOutputs();
   const exp = totals(l.principal, l.ratePct, l.months);
