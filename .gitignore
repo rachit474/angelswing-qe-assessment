@@ -34,6 +34,5 @@ QE Assessment.pdf
 emi-qa-skills.zip
 .claude/
 
-# bug reports, tracker and evidence (kept locally, folder tracked via .gitkeep)
-output/*
-!output/.gitkeep
+# bug reports, tracker and evidence (local only)
+output/
