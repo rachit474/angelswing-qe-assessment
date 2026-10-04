@@ -5,6 +5,8 @@
 Test plan, test cases, Playwright + TypeScript automation and GitHub Actions CI for the
 Home Loan EMI Calculator at **https://emicalculator.net/**.
 
+**Author:** Sudeep Ghimiray (QA Engineer)
+
 Every number the site shows is checked against an **independent formula oracle** written in the test
 code: the EMI, the totals, the pie chart, the year-wise chart, the schedule table and the downloaded Excel file.
 
@@ -110,6 +112,8 @@ to the Home Loan tab).
 ```
 .
 ├─ .github/workflows/playwright.yml   CI pipeline
+├─ docs/                01 requirements · 02 test plan · 03 test cases · 04 environment setup ·
+│                       06 test summary report
 ├─ tests/
 │  ├─ specs/            UI tests by type (functional, calculation, chart-table, schedule,
 │  │                    export, boundary, negative, ui, a11y, compat, smoke)
@@ -198,8 +202,9 @@ docker run --rm -v "$(pwd)":/work -w /work mcr.microsoft.com/playwright:v1.63.0-
                                                          # Linux baselines for CI
 ```
 
-On CI the test skips itself when no Linux baseline exists. After running the Docker command, run
-`npm ci` again on your Mac, because it replaced `node_modules` with Linux packages.
+Baselines for macOS (`-darwin`) and Linux (`-linux`, used by CI) are committed. If a baseline is
+missing, the test skips itself on CI. After running the Docker command, run `npm ci` again on your
+Mac, because it replaced `node_modules` with Linux packages.
 
 ---
 
@@ -310,12 +315,13 @@ GitHub Pages on a **private** repository needs a paid GitHub plan. On a free pla
 | 2 | Test cases | `test-cases/EMI_Test_Cases.xlsx` (103 cases + RTM sheet), `docs/03-test-cases.md` |
 | 2 | Automation scripts | `tests/`, `playwright.config.ts` (this repository) |
 | 3 | Bug reports | `output/EMI_Bug_Reports.docx` (one page per bug) and `output/EMI_Issue_Tracker.xlsx` |
-| 4 | Test Summary Report | `docs/06-test-summary-report.md` (next deliverable) |
+| 4 | Test Summary Report (with recommendations) | `docs/06-test-summary-report.md` — available: results by type and browser, defect summary, coverage, 12 recommendations, exit-criteria check |
 | 5 | README | this file |
 | 6 | CI setup | `.github/workflows/playwright.yml` |
 
-`docs/`, `test-cases/` and `output/` are kept out of the Git repository and are included in the
-submission zip.
+`docs/` (requirements, Test Plan, test cases, environment setup, Test Summary Report) is part of
+this repository. `test-cases/` and `output/` are kept out of the Git repository and are included in
+the submission zip.
 
 ---
 
@@ -338,6 +344,7 @@ evidence and reproduction rates are in `output/EMI_Bug_Reports.docx`.
 - **Live third-party site.** There's no staging environment; DOM, defaults or ads can change without notice. The smoke test and the Page Object keep the impact small.
 - **Date-dependent schedule.** Year-wise values shift every month; handled by reading the start month from the page.
 - **Network-dependent timing.** TC-UI-08 measures real page load. CI runners sit far from the site and load in 5–7 s against 1.3–1.5 s locally, hence the 10 s CI budget. The report shows a warning whenever a load is above the 5 s requirement.
-- **Visual baselines are per OS.** TC-UI-06 needs `-linux` baselines to run on CI (see [Visual baselines](#visual-baselines)).
+- **Visual baselines are per OS.** TC-UI-06 has `-darwin` and `-linux` baselines; regenerate both after an intended UI change (see [Visual baselines](#visual-baselines)).
+- **WebKit is slowest on shared CI runners.** In the latest CI run (294 passed, 2 failed) both failures were WebKit timing: TC-UI-07 measured 552–905 ms against 500 ms, and TC-CAL-10 hit the 60 s test timeout. Neither is a product defect; both pass locally and in Chromium and Firefox on CI.
 - **Mobile chart hidden by design.** Below 480 px the site hides the year-wise chart; mobile tests check the table instead (TC-UI-04).
 - **Scope.** PDF content, Share links, other calculators, load/security testing and screen-reader testing are out of scope or manual (see the Test Plan §3).

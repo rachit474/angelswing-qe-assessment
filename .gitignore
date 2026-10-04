@@ -27,7 +27,6 @@ Thumbs.db
 *.zip
 
 # assessment material kept out of the repo
-docs/
 test-cases/
 skills/
 QE Assessment.pdf

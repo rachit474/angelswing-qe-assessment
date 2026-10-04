@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "QA assessment: test plan, test cases and Playwright + TypeScript automation for the Home Loan EMI Calculator (https://emicalculator.net/)",
-  "author": "Sudeep Ghimire",
+  "author": "Sudeep Ghimiray",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=20"
