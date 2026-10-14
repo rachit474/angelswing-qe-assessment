@@ -53,7 +53,8 @@ Expected: `7 passed` for unit, `1 passed` for smoke.
 
 ```
 Angelswing - QE Assessment/
-├─ docs/                    01-requirements · 02-test-plan · 03-test-cases · 04-environment-setup · bugs/ (later)
+├─ docs/                    01-requirements · 02-test-plan · 03-test-cases · 04-environment-setup ·
+│                           06-test-summary-report
 ├─ test-cases/              EMI_Test_Cases.xlsx
 ├─ tests/
 │  ├─ fixtures/test.ts      extended `test` with ads blocked and an opened `emi` page object
@@ -65,7 +66,8 @@ Angelswing - QE Assessment/
 │  ├─ utils/assertions.ts   oracle / table / chart comparison helpers
 │  ├─ data/test-cases.json  workbook export used by the traceability test
 │  ├─ unit/                 emi (TC-REG-01) · traceability (TC-REG-02) · ci (TC-REG-03)
-│  └─ specs/                smoke · functional · calculation · chart-table · schedule · export · boundary · negative · ui · a11y · compat
+│  └─ specs/                smoke · functional · calculation · chart-table · schedule · export ·
+│                           boundary · negative · ui · a11y · compat
 ├─ evidence/                screenshots and videos for bug reports (git-ignored except curated)
 ├─ skills/, .claude/skills/ QA skills used to produce this work
 ├─ playwright.config.ts
