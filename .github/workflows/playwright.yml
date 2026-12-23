@@ -48,7 +48,7 @@ jobs:
         retention-days: 30
 
     - name: Publish Playwright report to GitHub Pages
-      if: ${{ !cancelled() && hashFiles('playwright-report/index.html') != '' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') }}
+      if: ${{ always() && !cancelled() && hashFiles('playwright-report/index.html') != '' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') }}
       uses: peaceiris/actions-gh-pages@v4
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
